@@ -1,0 +1,51 @@
+"""Canonical list of HTTP operations declared in Comfy Cloud OpenAPI (no WebSocket)."""
+
+from __future__ import annotations
+
+# Method uppercase, path exactly as in openapi-cloud.yaml
+OPENAPI_HTTP_OPERATIONS: frozenset[tuple[str, str]] = frozenset(
+    {
+        ("GET", "/api/prompt"),
+        ("POST", "/api/prompt"),
+        ("GET", "/api/workflow_templates"),
+        ("GET", "/api/global_subgraphs"),
+        ("GET", "/api/global_subgraphs/{id}"),
+        ("POST", "/api/history"),
+        ("GET", "/api/history_v2"),
+        ("GET", "/api/history_v2/{prompt_id}"),
+        ("GET", "/api/jobs"),
+        ("GET", "/api/jobs/{job_id}"),
+        ("GET", "/api/queue"),
+        ("POST", "/api/queue"),
+        ("POST", "/api/interrupt"),
+        ("GET", "/api/job/{job_id}/status"),
+        ("GET", "/api/assets"),
+        ("POST", "/api/assets"),
+        ("POST", "/api/assets/from-hash"),
+        ("GET", "/api/assets/remote-metadata"),
+        ("POST", "/api/assets/download"),
+        ("GET", "/api/assets/{id}"),
+        ("PUT", "/api/assets/{id}"),
+        ("DELETE", "/api/assets/{id}"),
+        ("POST", "/api/assets/{id}/tags"),
+        ("DELETE", "/api/assets/{id}/tags"),
+        ("GET", "/api/tags"),
+        ("GET", "/api/assets/tags/refine"),
+        ("HEAD", "/api/assets/hash/{hash}"),
+        ("GET", "/api/view"),
+        ("GET", "/api/files/mask-layers"),
+        ("POST", "/api/upload/image"),
+        ("POST", "/api/upload/mask"),
+        ("GET", "/api/experiment/models"),
+        ("GET", "/api/experiment/models/{folder}"),
+        ("GET", "/api/experiment/models/preview/{folder}/{path_index}/{filename}"),
+        ("GET", "/api/object_info"),
+        ("GET", "/api/features"),
+        ("GET", "/api/userdata"),
+        ("GET", "/api/userdata/{file}"),
+        ("POST", "/api/userdata/{file}"),
+        ("DELETE", "/api/userdata/{file}"),
+        ("GET", "/api/user"),
+        ("GET", "/api/system_stats"),
+    }
+)
